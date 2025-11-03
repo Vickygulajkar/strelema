@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
+import logo from "/src/assets/Images/footerlogo.png"
 
 const links = [
   { href: "#home", label: "Desitnations" },
@@ -12,14 +13,7 @@ export default function Navbar() {
   return (
     <header className="w-full sticky top-0 z-50 bg-white/80 backdrop-blur ">
       <div className="mx-auto max-w-6xl px-6 h-20 flex items-center justify-between">
-        <a href="#home" className="flex items-center gap-2 group">
-          <span
-            className="font-normal text-[40px] leading-[100%] tracking-[0] group-hover:text-blue-600 transition-colors"
-            style={{ fontFamily: 'DynaPuff, system-ui, serif' }}
-          >
-            Travel.ly
-          </span>
-        </a>
+        <img src={logo} alt="" />
 
         <nav className="hidden md:flex items-center gap-8 text-sm">
           {links.map(l => (

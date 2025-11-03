@@ -3,6 +3,9 @@ import React from "react";
 import imgRome from "../assets/Images/32e1459ae49e57046b9c9bf320fe245919168bb0.png";
 import imgLondon from "../assets/Images/599d5437ff6f71a7522170940c3ac66332ac8d2f.jpg";
 import imgEurope from "../assets/Images/1119f8e879b2e4cb46bd33155639a62530f9a579.png";
+import destinationbg from "/src/assets/Images/desctination-bg.png"
+
+
 
 const items = [
   {
@@ -37,13 +40,14 @@ export default function Destinations() {
           Top Destinations
         </h2>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {items.map((d) => (
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          {items.map((d, idx) => (
             <div
               key={d.city}
-              className="group rounded-2xl overflow-hidden bg-white shadow-[0_10px_30px_rgba(25,25,25,0.06)] hover:shadow-[0_20px_40px_rgba(25,25,25,0.10)] transition transform hover:-translate-y-1 max-w-[440px] mx-auto"
+              className="group relative z-10 w-[315px] h-[457px] rounded-2xl bg-white shadow-[0_10px_30px_rgba(25,25,25,0.06)] hover:shadow-[0_20px_40px_rgba(25,25,25,0.10)] transition transform hover:-translate-y-1 mx-auto"
             >
-              <div className="h-80 w-full overflow-hidden">
+              {/* top image */}
+              <div className="h-80 w-full overflow-hidden rounded-t-2xl">
                 <img src={d.img} alt={d.city} className="h-full w-full object-cover" />
               </div>
               <div className="p-5">
@@ -58,6 +62,16 @@ export default function Destinations() {
                   <span>{d.days}</span>
                 </div>
               </div>
+
+              {/* decorative bg for 3rd card */}
+              {idx === 2 && (
+                <img
+                  src={destinationbg}
+                  alt=""
+                  aria-hidden
+                  className="pointer-events-none select-none absolute -right-16 top-1/2 -translate-y-1/2 hidden md:block z-[-1]"
+                />
+              )}
             </div>
           ))}
         </div>
